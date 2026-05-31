@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手风琴培训中心管理系统</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎹 手风琴培训中心管理系统</h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="students">学员档案</button>
+            <button class="tab-btn" data-tab="pieces">曲目学习</button>
+            <button class="tab-btn" data-tab="performances">演出记录</button>
+            <button class="tab-btn" data-tab="stats">统计分析</button>
+        </nav>
+
+        <main>
+            <section id="students" class="tab-content active">
+                <div class="card">
+                    <h2>添加学员</h2>
+                    <form id="studentForm">
+                        <div class="form-row">
+                            <label>昵称: <input type="text" name="nickname" required></label>
+                            <label>年龄组: 
+                                <select name="age_group" required>
+                                    <option value="儿童">儿童</option>
+                                    <option value="青少年">青少年</option>
+                                    <option value="成人">成人</option>
+                                    <option value="老年">老年</option>
+                                </select>
+                            </label>
+                            <label>当前级别:
+                                <select name="level" required>
+                                    <option value="启蒙">启蒙</option>
+                                    <option value="初级">初级</option>
+                                    <option value="中级">中级</option>
+                                    <option value="高级">高级</option>
+                                    <option value="演奏级">演奏级</option>
+                                </select>
+                            </label>
+                            <label>加入日期: <input type="date" name="join_date" required></label>
+                        </div>
+                        <button type="submit" class="btn-primary">添加学员</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>学员列表</h2>
+                    <div id="studentList" class="table-container"></div>
+                </div>
+            </section>
+
+            <section id="pieces" class="tab-content">
+                <div class="card">
+                    <h2>添加曲目记录</h2>
+                    <form id="pieceForm">
+                        <div class="form-row">
+                            <label>学员: <select name="student_id" id="pieceStudentSelect" required></select></label>
+                            <label>曲目名称: <input type="text" name="piece_name" required></label>
+                            <label>作曲家: <input type="text" name="composer"></label>
+                        </div>
+                        <div class="form-row">
+                            <label>风格:
+                                <select name="style" required>
+                                    <option value="古典">古典</option>
+                                    <option value="民族">民族</option>
+                                    <option value="流行">流行</option>
+                                    <option value="探戈">探戈</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </label>
+                            <label>学习状态:
+                                <select name="status" required>
+                                    <option value="学习中">学习中</option>
+                                    <option value="已掌握">已掌握</option>
+                                    <option value="暂停">暂停</option>
+                                </select>
+                            </label>
+                            <label>开始日期: <input type="date" name="start_date" required></label>
+                        </div>
+                        <button type="submit" class="btn-primary">添加记录</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>曲目学习记录</h2>
+                    <div class="filter-bar">
+                        <label>筛选学员: 
+                            <select id="filterStudent">
+                                <option value="">全部</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="pieceList" class="table-container"></div>
+                </div>
+            </section>
+
+            <section id="performances" class="tab-content">
+                <div class="card">
+                    <h2>添加演出记录</h2>
+                    <form id="performanceForm">
+                        <div class="form-row">
+                            <label>演出名称: <input type="text" name="name" required></label>
+                            <label>日期: <input type="date" name="date" required></label>
+                            <label>地点: <input type="text" name="location" required></label>
+                        </div>
+                        <div class="form-row">
+                            <label class="full-width">参演学员:</label>
+                            <div id="perfStudentCheckboxes" class="checkbox-group"></div>
+                        </div>
+                        <button type="submit" class="btn-primary">添加演出</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>演出记录列表</h2>
+                    <div class="filter-bar">
+                        <label>按学员筛选: 
+                            <select id="filterPerfStudent">
+                                <option value="">全部</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div id="performanceList" class="table-container"></div>
+                </div>
+            </section>
+
+            <section id="stats" class="tab-content">
+                <div class="card">
+                    <h2>学员学习统计</h2>
+                    <div class="form-row">
+                        <label>选择学员: <select id="statStudentSelect"></select></label>
+                        <button type="button" id="getStudentStat" class="btn-primary">查询</button>
+                    </div>
+                    <div id="studentStatResult"></div>
+                </div>
+
+                <div class="card">
+                    <h2 id="monthlyStatsTitle">本月各风格学习次数</h2>
+                    <div id="monthlyStyleStats"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
